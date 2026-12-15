@@ -21,6 +21,11 @@ def test_show_files(capsys):
     assert "documents/document.txt" in capsys.readouterr().out
 
 
+def test_parse_date():
+    assert view.parse_date("15.12.2025").isoformat() == "2025-12-15"
+    assert view.parse_date("15-12-2025").isoformat() == "2025-12-15"
+
+
 def test_run(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(view, "SETTINGS_PATH", tmp_path / "settings.json")
     monkeypatch.setattr(view, "EVENTS_PATH", tmp_path / "events.json")
